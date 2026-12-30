@@ -1,3 +1,5 @@
+![Terraform & Checkov CI](https://github.com/bhopal-devops/aws-golden-path/actions/workflows/terraform-ci.yml/badge.svg)
+
 # AWS Golden Path: Multi-Account Governance, Security & FinOps (Terraform + Control Tower AFT)
 
 A reusable **Platform Engineering** blueprint that standardizes how AWS accounts are provisioned, secured, and cost-governed using **Terraform**, **AWS Control Tower Account Factory for Terraform (AFT)** patterns, **Service Control Policies (SCPs)**, and **Checkov** Policy-as-Code scanning.
