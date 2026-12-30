@@ -1,0 +1,37 @@
+name: Terraform & Checkov CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-and-scan:
+    name: Terraform Validate & Checkov Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init & Validate (Sandbox)
+        working-directory: envs/sandbox
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Run Checkov Policy-as-Code Scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: modules/account-baseline
+          framework: terraform
+          soft_fail: false
